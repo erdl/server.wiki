@@ -19,24 +19,27 @@ Common Usage Patterns:
 
 `useradd -N -m <username>` creates <username> and overwrites the group to be the default group
 
-
 `useradd -D` see defaults 
 
+-----------------------------------
 
 `userdel <username>` deletes <username>
 
 `userdel -r <username>` deletes user **and** home directory as well
 
+-----------------------------------
+
 `usermod <username> -c <"comment">` adds a <"comment"> to <"username">
 
 `usermod -G <group_name> <username>` adds existing user to secondary group <group_name>
 
+-----------------------------------
 
 `passwd <username>` changes the password of <username>
 
 `passwd -l <username>` will lock the account
 
-`passwod -u <username>` will unlock the account
+`passwd -u <username>` will unlock the account
 
 `passwd -e <username>` force new password to be created at login
 
@@ -77,12 +80,17 @@ Common usage patterns:
 
 `groupadd <group_name>` creates a new group
 
+-----------------------------------
+
 `groupdel <group_name>` deletes <group_name>
+
+-----------------------------------
 
 `gpasswd -M <comma separated names> <group_name>` sets the member(s) of the group
 
 `gpasswd <group_name>` sets the group password for <group_name>
 
+-----------------------------------
 
 `newgrp <group_name>` logs YOU into that group (use `id` to verify you are a member of <group_name>)
 - only for this session, you are not a permanent member
