@@ -189,6 +189,7 @@ Because the user has no home folder, you MUST give the appropriate permissions t
 See this [guide](https://help.ubuntu.com/community/FilePermissions) for an in depth guide on how to do this but TLDR:
 
 `chmod o+x <script_name>` : so that the user can execute <script_name>
+
 `chmod o+rw <file_or_directory_name>` : so that the user can read and write to a file or directory
 
 #### notes
