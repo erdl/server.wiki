@@ -132,5 +132,65 @@ fi
 
 exit 0
 ```
+### Step By Step Manual Explanation
+#### Step 1: Creating a "non-user" type user
 
+With sudo permissions, run the following commands:
+
+`useradd -M <username>` : this adds the user without creating a home directory
+
+`usermod -L <username>` : this locks the user password 
+
+`usermod -s /bin/false <username>` : this disables any shell use to prevent further interaction with the user
+
+#### Step 2: Checking that the user was created properly
+
+Enter the following command:
+
+`cat /etc/passwd | grep <username>`          <-- additional information about `/etc/passwd` can be found by using the `man 5 passwd` command
+
+The output should resemble this:
+
+`<username>:x:1001:1001::/home/<username>:/bin/false`
+
+The last field delimited by `:` says `/bin/false` which means the user can't access a shell.
+
+A home directory is listed, however typing `ls -alh /home` should reveal that there actually isn't a home directory for this user. 
+
+Next, enter the following command: 
+
+`cat /etc/shadow | grep <username>`       <-- additional information about `/etc/shadow` can be found by using the `man 5 shadow` command
+
+The output should resemble this: 
+```
+<username>:!$6$FgAhWtTM$GEmTvG9zeNF1iZn8.VN7IMwKJBwheno7FN067Y4zYXF1NEyIFv3PG0drF9v8d2eHfAao2.950p3GiBWMLDtzO1:17457:0:99999:7:::
+```
+The second field after <username> contains an encrypted password (i had set no up earlier), however this second field needs to begin with `!` which signifies that the password (even if there isn't one) is 
+locked. 
+
+Finally, try to log into that account you just made with the following command:
+
+`sudo su - <username>`
+
+The output should look like this:
+
+`No directory, logging in with HOME=/`
+
+Now enter the command: `whoami`
+
+It should return YOUR username and not the one we just created. We were not able to effectively log in because 1. the password is locked, and 2. the shell is disabled...
+
+#### Step 3: Running scripts as this user
+
+Now that the user is set up, we can run scripts as that user by specifying that <username> in the crontab file located at `/etc/crontab`. 
+
+Because the user has no home folder, you MUST give the appropriate permissions to the files and directories which the user will interact with or else the cron job won't run. (The user does not have permissions outside of its home, which we know has no home..)
+
+See this [guide](https://help.ubuntu.com/community/FilePermissions) for an in depth guide on how to do this but TLDR:
+
+`chmod o+x <script_name>` : so that the user can execute <script_name>
+`chmod o+rw <file_or_directory_name>` : so that the user can read and write to a file or directory
+
+#### notes
+Reasoning behind this usage pattern comes from this [post](https://superuser.com/questions/77617/how-can-i-create-a-non-login-user). 
 
