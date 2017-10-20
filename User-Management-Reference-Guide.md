@@ -14,28 +14,42 @@
 Common Usage Patterns:
 
 `useradd -m <username>` creates <username> and home directory
+
 `useradd -m -g <group_name> <name>` creates <username> belonging to <group_name>
+
 `useradd -N -m <username>` creates <username> and overwrites the group to be the default group
+
 
 `useradd -D` see defaults 
 
+
 `userdel <username>` deletes <username>
-`userdel -r <username>` deltes user **and** home directory as well
+
+`userdel -r <username>` deletes user **and** home directory as well
 
 `usermod <username> -c <"comment">` adds a <"comment"> to <"username">
+
 `usermod -G <group_name> <username>` adds existing user to secondary group <group_name>
 
+
 `passwd <username>` changes the password of <username>
+
 `passwd -l <username>` will lock the account
+
 `passwod -u <username>` will unlock the account
+
 `passwd -e <username>` force new password to be created at login
 
 ## 2. Finding User Information
 
 `/etc/passwd` contains user information excluding password info
+
 `/etc/shadow` contains user information plus encrypted passwords
+
 `grep <username> /etc/passwd` to view <username>'s information
+
 `cat /etc/passwd | cut -d: -f1` to view all users without additional user information
+
 
 For each user in `/etc/passwd`, there are the following 7 ':' delimited fields:
 1. login name
@@ -62,9 +76,13 @@ Additional information on these fields can be found with the command: `man 5 pas
 Common usage patterns:
 
 `groupadd <group_name>` creates a new group
+
 `groupdel <group_name>` deletes <group_name>
+
 `gpasswd -M <comma separated names> <group_name>` sets the member(s) of the group
+
 `gpasswd <group_name>` sets the group password for <group_name>
+
 
 `newgrp <group_name>` logs YOU into that group (use `id` to verify you are a member of <group_name>)
 - only for this session, you are not a permanent member
@@ -81,7 +99,9 @@ Common usage patterns:
 
 ## 4. Finding Group Information
 `/etc/group` contains group information
+
 `/etc/gshadow` contains additional group information
+
 `grep <group_name> /etc/group` to get <group_name> info
 
 For each group in `/etc/group`, there are the following 4 ':' delimited fields:
