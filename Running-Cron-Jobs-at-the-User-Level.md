@@ -45,6 +45,14 @@ Let's examine the following line from the crontab file:
 
 The first 5 columns say that the command located in the last column will execute the files in `/etc/cron.hourly` on the 17th minute of every hour of every day of every month of every day of the week. This is why scrape-util runs every 17 minutes past the hour. The 6th column specifies the user that the command will be executed as.  
 
+**Running Cronjobs at a Custom Time Step:** If we need to run the cronjob at every x minutes or hours, we can use the `*/{STEP}` value in any of the columns. For example, to run a cronjob every 5 minutes, a line in our
+crontab file would look like this:
+
+```
+*/5 *   * * *   root    /home/ryan/Programming/test_cron_job/cron.py >> /home/ryan/Programming/test_cron_job/system_cron_job_output.txt
+```
+More info on using custom time steps can be found [here](http://www.thegeekstuff.com/2011/07/cron-every-5-minutes/).
+
 We can add more lines following the exact same format. Specify the time(s) when you want the command to execute as a desired user. 
 
 In order to run python scripts, the python scripts themselves must contain `#!/usr/bin/env python` located at the first line and the script **must be executable**. When specifying paths to files, use absolute paths. The following line is an example of what can be added the system crontab file.
